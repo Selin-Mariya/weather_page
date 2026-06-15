@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">Weather Dashboard</div>
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Enter city name" aria-label="Search city" />
+        <button id="searchBtn">Search</button>
+        <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel">
+        <div class="datetime" id="datetime"></div>
+        <div id="error" class="error hidden"></div>
+        <div id="loader" class="loader hidden" aria-hidden="true"></div>
+
+        <article id="weatherCard" class="weather-card hidden">
+          <div class="card-header">
+            <div>
+              <h1 id="city">City</h1>
+              <p id="country" class="muted">Country</p>
+            </div>
+            <div class="icon-wrap">
+              <img id="weatherIcon" src="" alt="weather icon" />
+              <div id="condition" class="condition">Condition</div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="temp">
+              <div class="current">
+                <span id="temp">--</span>
+                <small>°C</small>
+              </div>
+              <div class="feels">Feels like <span id="feels">--</span>°C</div>
+            </div>
+
+            <div class="metrics grid">
+              <div class="metric"><strong>Humidity</strong><span id="humidity">--</span>%</div>
+              <div class="metric"><strong>Wind</strong><span id="wind">--</span> m/s</div>
+              <div class="metric"><strong>Pressure</strong><span id="pressure">--</span> hPa</div>
+              <div class="metric"><strong>Visibility</strong><span id="visibility">--</span> km</div>
+              <div class="metric"><strong>Sunrise</strong><span id="sunrise">--:--</span></div>
+              <div class="metric"><strong>Sunset</strong><span id="sunset">--:--</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer muted">Data provided by OpenWeatherMap</footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
